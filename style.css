@@ -11,7 +11,8 @@
 html, body {
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  /* No overflow:hidden — Leaflet manages its own touch-move prevention
+     and overflow:hidden on body can suppress tile rendering on iOS Safari */
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   background: #0a0e1a;
 }
@@ -21,7 +22,10 @@ html, body {
    ============================================================ */
 
 #map {
-  position: absolute;
+  /* position:fixed is more reliable than absolute on iOS Safari —
+     absolute depends on the body having an explicit height,
+     which can silently collapse to 0 when all children are out-of-flow */
+  position: fixed;
   inset: 0;
   z-index: 0;
 }

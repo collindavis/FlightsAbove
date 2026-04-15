@@ -104,6 +104,13 @@ function initMap() {
   }).addTo(map);
 
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
+
+  // iOS Safari adjusts viewport height after initial paint (browser chrome
+  // show/hide). Without invalidateSize() Leaflet keeps its 0-height snapshot
+  // and renders nothing. Two calls: one early, one after layout settles.
+  setTimeout(() => map.invalidateSize(), 100);
+  setTimeout(() => map.invalidateSize(), 500);
+  window.addEventListener('resize', () => map.invalidateSize());
 }
 
 /* ============================================================
