@@ -432,7 +432,14 @@ function openPopup(ac) {
       </div>
     </div>`;
 
-  L.popup({ className: 'flight-popup', closeButton: true, maxWidth: 300 })
+  L.popup({
+    className: 'flight-popup',
+    closeButton: true,
+    maxWidth: 300,
+    autoPan: true,
+    autoPanPaddingTopLeft: L.point(16, 80),  // clear the search bar
+    autoPanPaddingBottomRight: L.point(16, 60),
+  })
     .setLatLng([ac.lat, ac.lon])
     .setContent(content)
     .openOn(map);
