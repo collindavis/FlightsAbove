@@ -1,0 +1,431 @@
+/* ============================================================
+   BASE
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: #0a0e1a;
+}
+
+/* ============================================================
+   MAP
+   ============================================================ */
+
+#map {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Override Leaflet attribution for dark theme */
+.leaflet-control-attribution {
+  background: rgba(10, 14, 26, 0.7) !important;
+  color: rgba(255, 255, 255, 0.35) !important;
+  font-size: 10px !important;
+  border-radius: 6px 0 0 0 !important;
+}
+
+.leaflet-control-attribution a {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Zoom controls */
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(15, 20, 35, 0.85) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  font-size: 16px !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(0, 180, 220, 0.2) !important;
+  color: #fff !important;
+}
+
+/* Allow aircraft markers to overflow their bounds */
+.leaflet-marker-icon {
+  overflow: visible !important;
+}
+
+/* ============================================================
+   SEARCH BAR
+   ============================================================ */
+
+#search-bar {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: min(560px, calc(100vw - 32px));
+}
+
+#search-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(12, 17, 30, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 10px 12px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 180, 255, 0.05);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#search-inner:focus-within {
+  border-color: rgba(0, 180, 255, 0.35);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 180, 255, 0.15);
+}
+
+#brand-icon {
+  color: #00b4ff;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+#search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-family: inherit;
+  min-width: 0;
+}
+
+#search-input::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+#locate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+#locate-btn:hover {
+  background: rgba(0, 180, 255, 0.15);
+  color: #00d4ff;
+  border-color: rgba(0, 180, 255, 0.3);
+}
+
+#search-btn {
+  background: #0070c0;
+  border: none;
+  border-radius: 7px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 6px 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, opacity 0.15s;
+  letter-spacing: 0.2px;
+}
+
+#search-btn:hover {
+  background: #0085e0;
+}
+
+#search-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#search-status {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 6px;
+  padding: 0 4px;
+  min-height: 16px;
+  text-align: center;
+}
+
+#search-status.error {
+  color: #ff6b6b;
+}
+
+#search-status.locating {
+  color: #00d4ff;
+}
+
+/* ============================================================
+   BOTTOM-RIGHT CONTROLS
+   ============================================================ */
+
+#controls {
+  position: absolute;
+  bottom: 24px;
+  right: 12px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(12, 17, 30, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 500;
+  padding: 7px 12px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.ctrl-btn:hover {
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(20, 28, 48, 0.9);
+}
+
+.ctrl-btn.active {
+  color: #00d4ff;
+  border-color: rgba(0, 212, 255, 0.3);
+  background: rgba(0, 100, 150, 0.2);
+}
+
+/* ============================================================
+   FLIGHT BADGE
+   ============================================================ */
+
+#flight-badge {
+  position: absolute;
+  top: 18px;
+  right: 12px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(12, 17, 30, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#flight-badge svg {
+  color: #00d4ff;
+  opacity: 0.8;
+}
+
+#flight-count {
+  font-weight: 700;
+  color: #00d4ff;
+}
+
+/* ============================================================
+   AIRCRAFT MARKERS
+   ============================================================ */
+
+.ac-marker {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+}
+
+.ac-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 4px rgba(0, 212, 255, 0.5));
+  transition: transform 0.8s ease;
+}
+
+.ac-icon.ground {
+  filter: drop-shadow(0 0 3px rgba(180, 180, 180, 0.4));
+}
+
+.ac-label {
+  position: absolute;
+  top: 31px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(8, 12, 22, 0.88);
+  border: 1px solid rgba(0, 180, 255, 0.18);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  text-align: center;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: labelFadeIn 0.3s ease;
+  line-height: 1.5;
+}
+
+@keyframes labelFadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0);    }
+}
+
+.ac-callsign {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #00d4ff;
+  letter-spacing: 0.8px;
+}
+
+.ac-airline {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.2px;
+}
+
+.ac-route {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.2px;
+}
+
+/* ============================================================
+   LEAFLET POPUP (FLIGHT DETAILS)
+   ============================================================ */
+
+.leaflet-popup-content-wrapper {
+  background: rgba(10, 15, 28, 0.95) !important;
+  border: 1px solid rgba(0, 180, 255, 0.2) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fff !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(10, 15, 28, 0.95) !important;
+}
+
+.leaflet-popup-close-button {
+  color: rgba(255, 255, 255, 0.4) !important;
+  font-size: 18px !important;
+  padding: 6px 8px !important;
+  top: 4px !important;
+  right: 4px !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 220px;
+}
+
+.popup-inner {
+  padding: 16px;
+}
+
+.popup-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.popup-callsign {
+  font-size: 22px;
+  font-weight: 800;
+  color: #00d4ff;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  letter-spacing: 1px;
+  display: block;
+}
+
+.popup-airline {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 2px;
+  display: block;
+}
+
+.popup-route {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.popup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.popup-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.popup-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.popup-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+/* ============================================================
+   COVERAGE CIRCLE
+   ============================================================ */
+
+.coverage-circle {
+  stroke: rgba(0, 180, 255, 0.3);
+  stroke-dasharray: 5 5;
+  fill: rgba(0, 100, 180, 0.04);
+}
