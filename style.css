@@ -11,7 +11,8 @@
 html, body {
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  /* No overflow:hidden — Leaflet manages its own touch-move prevention
+     and overflow:hidden on body can suppress tile rendering on iOS Safari */
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   background: #0a0e1a;
 }
@@ -21,7 +22,10 @@ html, body {
    ============================================================ */
 
 #map {
-  position: absolute;
+  /* position:fixed is more reliable than absolute on iOS Safari —
+     absolute depends on the body having an explicit height,
+     which can silently collapse to 0 when all children are out-of-flow */
+  position: fixed;
   inset: 0;
   z-index: 0;
 }
@@ -110,7 +114,7 @@ html, body {
   border: none;
   outline: none;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 14px;
+  font-size: 16px; /* 16px minimum prevents iOS auto-zoom on focus */
   font-family: inherit;
   min-width: 0;
 }
@@ -123,8 +127,8 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 7px;
@@ -132,6 +136,8 @@ html, body {
   cursor: pointer;
   flex-shrink: 0;
   transition: background 0.15s, color 0.15s;
+  /* Expand touch area beyond visible bounds */
+  touch-action: manipulation;
 }
 
 #locate-btn:hover {
@@ -148,11 +154,13 @@ html, body {
   font-size: 13px;
   font-weight: 600;
   font-family: inherit;
-  padding: 6px 16px;
+  padding: 8px 16px;
+  min-height: 36px;
   cursor: pointer;
   flex-shrink: 0;
   transition: background 0.15s, opacity 0.15s;
   letter-spacing: 0.2px;
+  touch-action: manipulation;
 }
 
 #search-btn:hover {
@@ -206,11 +214,13 @@ html, body {
   font-size: 12px;
   font-family: inherit;
   font-weight: 500;
-  padding: 7px 12px;
+  padding: 10px 14px;
+  min-height: 40px;
   cursor: pointer;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition: background 0.15s, color 0.15s, border-color 0.15s;
+  touch-action: manipulation;
 }
 
 .ctrl-btn:hover {
@@ -265,6 +275,14 @@ html, body {
   width: 28px;
   height: 28px;
   overflow: visible;
+  /* Expand tap area to ~44px without changing visuals */
+  cursor: pointer;
+}
+
+.ac-marker::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
 }
 
 .ac-icon {
@@ -428,4 +446,33 @@ html, body {
   stroke: rgba(0, 180, 255, 0.3);
   stroke-dasharray: 5 5;
   fill: rgba(0, 100, 180, 0.04);
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 540px) {
+  /* Move flight badge below search bar so they don't overlap */
+  #flight-badge {
+    top: auto;
+    bottom: 80px;
+    right: 12px;
+  }
+
+  /* Tighten search bar top margin */
+  #search-bar {
+    top: 12px;
+  }
+
+  /* Larger close button on popups for touch */
+  .leaflet-popup-close-button {
+    font-size: 22px !important;
+    padding: 8px 10px !important;
+  }
+
+  /* Slightly larger popup content on small screens */
+  .leaflet-popup-content {
+    min-width: 260px;
+  }
 }

@@ -104,6 +104,13 @@ function initMap() {
   }).addTo(map);
 
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
+
+  // iOS Safari adjusts viewport height after initial paint (browser chrome
+  // show/hide). Without invalidateSize() Leaflet keeps its 0-height snapshot
+  // and renders nothing. Two calls: one early, one after layout settles.
+  setTimeout(() => map.invalidateSize(), 100);
+  setTimeout(() => map.invalidateSize(), 500);
+  window.addEventListener('resize', () => map.invalidateSize());
 }
 
 /* ============================================================
@@ -432,7 +439,14 @@ function openPopup(ac) {
       </div>
     </div>`;
 
-  L.popup({ className: 'flight-popup', closeButton: true, maxWidth: 300 })
+  L.popup({
+    className: 'flight-popup',
+    closeButton: true,
+    maxWidth: 300,
+    autoPan: true,
+    autoPanPaddingTopLeft: L.point(16, 80),  // clear the search bar
+    autoPanPaddingBottomRight: L.point(16, 60),
+  })
     .setLatLng([ac.lat, ac.lon])
     .setContent(content)
     .openOn(map);
